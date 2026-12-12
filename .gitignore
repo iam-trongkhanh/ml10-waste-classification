@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.env
+.DS_Store
+data/raw/
+data/processed/
+data/local_photos/
+models/*.pt
+models/*.pth
+models/*.onnx
+reports/generated/
+*.zip
