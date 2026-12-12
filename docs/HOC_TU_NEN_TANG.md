@@ -180,7 +180,7 @@ batch = t.unsqueeze(0)
 print("Batch:", batch.shape)
 ```
 
-- Image.new tạo ảnh RGB trắng/đen mặc định rồi putdata đặt màu cho 4 pixel theo thứ tự từng hàng.
+- Image.new tạo ảnh RGB có kích thước 2×2 (mặc định màu đen); putdata đặt màu cho 4 pixel theo thứ tự từng hàng.
 - np.array(img) biến ảnh thành mảng số shape (2,2,3).
 - torch.from_numpy(a) tạo tensor từ mảng; permute(2,0,1) đổi thứ tự trục thành C,H,W.
 - float() chuyển sang float32 thông thường; chia 255 đưa giá trị về 0–1. Chưa thực hiện normalize theo mean/std.
