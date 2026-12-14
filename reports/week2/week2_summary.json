@@ -1,0 +1,20 @@
+{
+  "seed": 42,
+  "phash_hamming_threshold": 6,
+  "total_images": 7279,
+  "unique_phash_groups": 7162,
+  "near_duplicate_pairs": 127,
+  "split_image_counts": {
+    "train": 5104,
+    "test": 1088,
+    "val": 1087
+  },
+  "split_group_counts": {
+    "test": 1075,
+    "train": 5013,
+    "val": 1074
+  },
+  "group_leakage_check": "PASS",
+  "split_ratios_are_approximate": true,
+  "note": "Tỷ lệ theo số ảnh có thể lệch nhẹ do phải giữ nguyên nhóm near-duplicate."
+}

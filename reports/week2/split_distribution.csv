@@ -1,0 +1,46 @@
+split,domain,label,images
+test,realwaste,cardboard,67
+test,realwaste,food organics,63
+test,realwaste,glass,75
+test,realwaste,metal,134
+test,realwaste,miscellaneous trash,66
+test,realwaste,paper,73
+test,realwaste,plastic,129
+test,realwaste,textile trash,46
+test,realwaste,vegetation,62
+test,trashnet,cardboard,72
+test,trashnet,glass,73
+test,trashnet,metal,55
+test,trashnet,paper,95
+test,trashnet,plastic,59
+test,trashnet,trash,19
+train,realwaste,cardboard,308
+train,realwaste,food organics,287
+train,realwaste,glass,297
+train,realwaste,metal,545
+train,realwaste,miscellaneous trash,346
+train,realwaste,paper,344
+train,realwaste,plastic,666
+train,realwaste,textile trash,214
+train,realwaste,vegetation,313
+train,trashnet,cardboard,268
+train,trashnet,glass,370
+train,trashnet,metal,293
+train,trashnet,paper,413
+train,trashnet,plastic,336
+train,trashnet,trash,104
+val,realwaste,cardboard,86
+val,realwaste,food organics,61
+val,realwaste,glass,48
+val,realwaste,metal,111
+val,realwaste,miscellaneous trash,83
+val,realwaste,paper,83
+val,realwaste,plastic,126
+val,realwaste,textile trash,58
+val,realwaste,vegetation,61
+val,trashnet,cardboard,63
+val,trashnet,glass,58
+val,trashnet,metal,62
+val,trashnet,paper,86
+val,trashnet,plastic,87
+val,trashnet,trash,14
