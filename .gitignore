@@ -13,3 +13,8 @@ reports/generated/
 *.zip
 reports/week2/*.npy
 reports/week2/embedding_manifest.csv
+
+outputs_week3/cache/
+outputs_week3/checkpoints/
+*.pt
+__pycache__/
