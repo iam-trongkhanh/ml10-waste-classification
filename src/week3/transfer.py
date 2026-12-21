@@ -1,12 +1,12 @@
-"""Phần của thành viên 2: MobileNetV3 và EfficientNet-B0, freeze rồi unfreeze, early stopping, log tham số.
+"""MobileNetV3 và EfficientNet-B0, freeze rồi unfreeze, early stopping, log tham số.
 
 Giai đoạn 1: đóng băng backbone, chỉ train head (BatchNorm của backbone giữ chế độ eval).
 Giai đoạn 2: mở backbone (toàn bộ hoặc N khối cuối) với learning rate nhỏ hơn, bắt đầu từ trọng số tốt nhất của giai đoạn 1.
 Early stopping theo val Macro-F1 ở từng giai đoạn. Trọng số tốt nhất toàn cục được lưu vào checkpoints/.
 
 Chạy ví dụ:
-    python src/transfer.py --manifest data/manifest.csv --img-root data/ --model mobilenetv3 --seeds 0 1 2
-    python src/transfer.py --manifest data/manifest.csv --img-root data/ --model efficientnet_b0 --seeds 0 1 2
+    python src/week3/transfer.py --manifest reports/realwaste/manifest.csv --domain realwaste --img-root data/raw --model mobilenetv3 --seeds 0 1 2
+    python src/week3/transfer.py --manifest reports/realwaste/manifest.csv --domain realwaste --img-root data/raw --model efficientnet_b0 --seeds 0 1 2
 """
 import argparse
 import copy
@@ -47,6 +47,7 @@ def make_loaders(df, args):
     train_tfm = transforms.Compose([  # augmentation CHỈ cho train
         transforms.RandomResizedCrop(args.img_size, scale=(0.7, 1.0)),
         transforms.RandomHorizontalFlip(),
+        *([transforms.RandomRotation(args.rotation)] if getattr(args, "rotation", 0) else []),
         transforms.ColorJitter(0.2, 0.2, 0.2, 0.02),
         transforms.ToTensor(), transforms.Normalize(MEAN, STD),
     ])
@@ -204,6 +205,7 @@ def build_parser():
     ap = add_data_args(argparse.ArgumentParser())
     ap.add_argument("--model", required=True, choices=["mobilenetv3", "efficientnet_b0"])
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
+    ap.add_argument("--rotation", type=float, default=0.0, help="Góc xoay ngẫu nhiên tối đa cho ảnh train, tính bằng độ")
     ap.add_argument("--img-size", type=int, default=224)
     ap.add_argument("--batch-size", type=int, default=32)
     ap.add_argument("--workers", type=int, default=2)

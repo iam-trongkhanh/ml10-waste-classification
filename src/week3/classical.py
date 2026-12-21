@@ -1,7 +1,7 @@
-"""Phần của Khánh: HSV/HOG/LBP + SVM baseline, ablation, đo thời gian, embedding + Logistic Regression.
+"""HSV/HOG/LBP + SVM baseline, ablation, đo thời gian, embedding + Logistic Regression.
 
 Chạy ví dụ:
-    python src/classical.py --manifest data/manifest.csv --img-root data/ --device cuda
+    python src/week3/classical.py --manifest reports/realwaste/manifest.csv --domain realwaste --img-root data/raw --device cuda
 
 Kết quả: results/classical_results.csv  (val Macro-F1, thời gian fit/suy luận cho từng cấu hình)
 """

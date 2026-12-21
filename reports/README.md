@@ -1,2 +1,6 @@
-# Báo cáo
-Kết quả kiểm kê sẽ xuất vào generated/; tuần 3 thêm 5 slide; tuần thi báo cáo PDF 15–25 trang, slide 10–15 trang và video demo.
+# Bảng kết quả và bài trình bày
+
+- [Năm slide giữa kỳ](ML10_Giua_ky.pptx) và [bản PDF](ML10_Giua_ky.pdf).
+- [Kiểm kê ảnh](audit.json) và [thống kê ban đầu](week2/week2_summary.json).
+- [Bảng chia chính](realwaste/manifest.csv), [kết quả 9 lớp](realwaste/validation.csv) và [thí nghiệm chéo miền](demo/cross_domain.csv).
+- [Giải thích cách đánh giá](demo/README.md) và [30 trường hợp dự đoán sai](demo/error_review_30.html).

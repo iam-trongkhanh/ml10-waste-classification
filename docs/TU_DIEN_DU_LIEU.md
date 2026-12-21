@@ -1,6 +1,6 @@
 # Từ điển dữ liệu
 
-Khác với bài Bank Marketing, ở đây không có 17 cột thông tin sẵn. Mỗi file ảnh là một mẫu, tên thư mục chứa ảnh là nhãn y. X là tensor pixel RGB sau tiền xử lý; y là lớp vật liệu. Tên file, thư mục, domain và hash chỉ phục vụ quản lý/chia dữ liệu, không được đưa vào model như đặc trưng dự đoán.
+Mỗi tệp ảnh là một mẫu, tên thư mục chứa ảnh là nhãn y. X là tensor pixel RGB sau tiền xử lý; y là lớp vật liệu. Tên file, thư mục, domain và hash chỉ phục vụ quản lý/chia dữ liệu, không được đưa vào model như đặc trưng dự đoán.
 
 | Nhãn chuẩn | Tiếng Việt / ví dụ | RealWaste | TrashNet | Chung |
 |---|---|---:|---:|---|
@@ -16,17 +16,18 @@ Khác với bài Bank Marketing, ở đây không có 17 cột thông tin sẵn.
 | trash | Rác khác theo TrashNet | – | 137 | Không |
 | Tổng | | 4752 | 2527 | |
 
-Các số là số công bố/đề cương, chưa phải audit của nhóm. 5 lớp chung có 3092 ảnh RealWaste, 2390 ảnh TrashNet; tổng cộng 5482. Trash và Miscellaneous Trash không đồng nhất về định nghĩa nên không ghép. Hai miền khác nhau về nền, ánh sáng, góc chụp và tình trạng vật liệu.
+Nhóm đã đọc và kiểm tra toàn bộ ảnh. Số ảnh từng lớp khớp với dữ liệu công bố. 5 lớp chung có 3092 ảnh RealWaste, 2390 ảnh TrashNet; tổng cộng 5482. Trash và Miscellaneous Trash không đồng nhất về định nghĩa nên không ghép. Hai miền khác nhau về nền, ánh sáng, góc chụp và tình trạng vật liệu.
 
 | Trường trong manifest | Ý nghĩa | Ví dụ minh họa |
 |---|---|---|
 | domain | Dataset gốc | realwaste |
-| path | Đường dẫn tương đối đến file | realwaste/RealWaste/Plastic/Plastic_1.jpg |
+| path | Đường dẫn tương đối đến file | realwaste/realwaste-main/RealWaste/Plastic/Plastic_1.jpg |
 | label | Nhãn chuẩn hóa chữ thường | plastic |
 | width, height | Chiều rộng và cao tính bằng pixel | 524, 524 |
 | mode | Chế độ màu gốc của Pillow | RGB |
 | sha256 | Chuỗi băm nội dung để phát hiện file giống hệt | 64 ký tự hex |
-| group_id (tuần 2) | Nhóm ảnh gần trùng, sau kiểm tra pHash | g001 |
-| split (tuần 2) | train/val/test, mỗi nhóm chỉ thuộc một tập | train |
+| phash | Mã 64 bit tóm tắt hình ảnh để tìm các cặp gần giống | df3d95c2e1b01a0d |
+| dup_group | Nhóm ảnh gần trùng, sau kiểm tra pHash | G000001 |
+| split | train/val/test, mỗi nhóm chỉ thuộc một tập | train |
 
-Ảnh RGB 224×224 có 150.528 giá trị màu, mỗi kênh 8-bit thường từ 0–255. RealWaste được công bố 524×524; TrashNet resized 512×384. Kích thước thực tế, ảnh lỗi, phân bố mode và hash phải kiểm tra bằng script.
+Ảnh RGB 224×224 có 150.528 giá trị màu, mỗi kênh 8-bit thường từ 0–255. RealWaste được công bố 524×524; TrashNet resized 512×384. Bảng dùng cho thí nghiệm mới nằm ở [manifest.csv](../reports/realwaste/manifest.csv). Mỗi dòng mô tả một ảnh. Xem [notebook EDA](../notebooks/01_week2_pipeline.ipynb) để đối chiếu kích thước thực tế, ảnh lỗi và bản sao.

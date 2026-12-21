@@ -1,0 +1,55 @@
+{
+  "realwaste": {
+    "directory_exists": true,
+    "expected": {
+      "plastic": 921,
+      "metal": 790,
+      "paper": 500,
+      "miscellaneous trash": 495,
+      "cardboard": 461,
+      "vegetation": 436,
+      "glass": 420,
+      "food organics": 411,
+      "textile trash": 318
+    },
+    "observed": {
+      "cardboard": 461,
+      "food organics": 411,
+      "glass": 420,
+      "metal": 790,
+      "miscellaneous trash": 495,
+      "paper": 500,
+      "plastic": 921,
+      "textile trash": 318,
+      "vegetation": 436
+    },
+    "valid_images": 4752,
+    "errors": [],
+    "unknown_label_paths": [],
+    "status": "PASS"
+  },
+  "trashnet": {
+    "directory_exists": true,
+    "expected": {
+      "glass": 501,
+      "paper": 594,
+      "cardboard": 403,
+      "plastic": 482,
+      "metal": 410,
+      "trash": 137
+    },
+    "observed": {
+      "cardboard": 403,
+      "glass": 501,
+      "metal": 410,
+      "paper": 594,
+      "plastic": 482,
+      "trash": 137
+    },
+    "valid_images": 2527,
+    "errors": [],
+    "unknown_label_paths": [],
+    "status": "PASS"
+  },
+  "exact_duplicate_extra_files": 3
+}

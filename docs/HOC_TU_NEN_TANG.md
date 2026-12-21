@@ -1,6 +1,6 @@
 # Học ML10 từ nền tảng — giáo trình tự học của nhóm
 
-Tài liệu dành cho người chưa học lập trình xử lý ảnh, chưa biết tensor, PyTorch hay mạng nơ-ron. Đây là tài liệu học nội bộ, không phải báo cáo tuần 1 dài 2–3 trang nộp giảng viên. Có thể đọc từng mục theo tiến độ của nhóm. Các ví dụ số tự đặt trong tài liệu chỉ để hiểu cơ chế, không phải kết quả thực nghiệm. Xem [kế hoạch](KE_HOACH.md) và [từ điển dữ liệu](TU_DIEN_DU_LIEU.md) để đối chiếu yêu cầu.
+Tài liệu dành cho người chưa học lập trình xử lý ảnh, chưa biết tensor, PyTorch hay mạng nơ-ron. Các ví dụ số tự đặt trong tài liệu chỉ để hiểu cơ chế, không phải kết quả thực nghiệm. Xem [kế hoạch](KE_HOACH.md) và [từ điển dữ liệu](TU_DIEN_DU_LIEU.md) để đối chiếu yêu cầu.
 
 **Cách học:** Với mỗi thuật ngữ, hãy tự trả lời: Nó là gì? Vì sao cần nó? Nó nhận gì, làm gì và trả về gì? Trong ML10 nó được dùng ở đâu? Thử ví dụ nhỏ trước khi chạy mô hình thật.
 
@@ -208,7 +208,7 @@ Model có thể trả một dãy điểm cho các lớp. Ví dụ điểm xác s
 
 Dataset (bộ dữ liệu) là tập hợp nhiều mẫu được tổ chức để sử dụng cho một nhiệm vụ. RealWaste có ảnh trong bối cảnh bãi rác thực tế, nền phức tạp; TrashNet có ảnh vật thể được chụp trên nền trắng. Nhãn không nhất thiết giống nhau hoàn toàn.
 
-Theo từ điển dữ liệu của repo: RealWaste công bố 4.752 ảnh thuộc 9 lớp; TrashNet 2.527 ảnh thuộc 6 lớp. Đây là số kỳ vọng từ nguồn/đề cương, chưa phải kết quả kiểm kê thật của nhóm.
+Theo từ điển dữ liệu của repo: RealWaste công bố 4.752 ảnh thuộc 9 lớp; TrashNet 2.527 ảnh thuộc 6 lớp. Khi đọc và kiểm tra toàn bộ 7.279 ảnh, nhóm đếm được đúng số ảnh này.
 
 Domain (miền dữ liệu) không chỉ là tên dataset. Nó là bối cảnh và đặc điểm phân phối dữ liệu, như ánh sáng, nền, góc chụp, tình trạng vật liệu, tỷ lệ các lớp. Distribution (phân phối) mô tả cách các loại giá trị/đặc điểm xuất hiện với tần suất khác nhau.
 
@@ -373,7 +373,7 @@ Giai đoạn 1: freeze backbone, nghĩa là giữ nguyên các tham số của p
 
 Hyperparameter (siêu tham số) là cấu hình do người thiết kế chọn, như learning rate, batch size, số epoch; khác weight mà model học. Early stopping là dừng khi metric validation không cải thiện sau số lượt chờ định trước. Checkpoint là bản lưu trọng số/trạng thái cần thiết để khôi phục model; chọn checkpoint tốt nhất bằng validation, không bằng test.
 
-Mỗi thí nghiệm ghi seed, split, model, loại trọng số, learning rate, batch size, augmentation, lớp mở, epoch, metric và thời gian. Chưa có số đo thì để trống hoặc ghi chưa chạy.
+Mỗi thí nghiệm ghi seed, split, model, loại trọng số, learning rate, batch size, augmentation, lớp mở, epoch, metric và thời gian. Xem cách đọc số đo trong [notebook thực nghiệm](../notebooks/02_week3_pipeline.ipynb).
 
 ## 7. Tuần 3–4 — Đánh giá và nghiên cứu khác miền
 
@@ -441,6 +441,14 @@ Gợi ý thùng hữu cơ/tái chế/khác dựa trên mapping được ghi rõ,
 
 Latency (độ trễ) là thời gian từ lúc nhận yêu cầu đến lúc trả kết quả; đo trên CPU máy khác theo điều kiện ghi rõ, phân biệt thời gian nạp model lần đầu với suy luận sau khi đã nạp. Model size là kích thước file lưu mô hình, không phải toàn bộ RAM cần lúc chạy. Cần thử ảnh hợp lệ, ảnh lỗi, ảnh khó, model chưa tải được. Demo chỉ dùng checkpoint thực, không giả lập kết quả thành kết quả nghiên cứu.
 
+### Tự giải thích một kết quả của Gom
+
+Chọn **Vỏ quả**. Gom xếp thức ăn thừa lên đầu và gợi ý nhóm hữu cơ. Sau đó chọn **Lon nước**. Vật thật là kim loại nhưng máy ưu tiên nhựa với điểm khoảng 44%. Vì mức này dưới 55%, ứng dụng đề nghị chụp lại. Việc được phép nói “chưa chắc chắn” giúp giảm một số hướng dẫn sai. Nó không làm mô hình giỏi hơn.
+
+Trên 713 ảnh validation, nếu luôn lấy nhãn đứng đầu thì máy đúng 633 ảnh. Nếu chỉ trả lời khi điểm đạt ít nhất 55%, có 686 ảnh được trả lời, trong đó 622 ảnh đúng. Như vậy còn 64 ảnh sai dù điểm đã vượt ngưỡng. Đừng gọi 90,67% là độ chính xác trên mọi ảnh. Điểm đó chỉ áp dụng cho những ảnh máy đồng ý trả lời theo ngưỡng. Khi dùng trực tiếp, giao diện còn cảnh báo ảnh quá mờ hoặc quá tối.
+
+Chọn Grad-CAM. So sánh vùng nóng với vật và với nền. Nếu vùng nóng chỉ nằm trên nền, một phép thử hợp lý là chụp lại chính vật đó trên nền khác, giữ ánh sáng và góc máy gần như cũ. Màu nóng giúp đặt giả thuyết, còn phép thử mới giúp kiểm tra giả thuyết.
+
 ## 9. Checkpoint tự vấn đáp — không học thuộc câu trả lời
 
 ### Tuần 1: phải giải thích được trước khi chuyển sang EDA
@@ -465,5 +473,3 @@ Tự giải thích EDA dẫn tới quyết định nào; vai trò train/val/test
 ### Tuần 3–4: sau khi học mô hình
 
 Tự tính một kernel đơn giản, một bước cập nhật trọng số và một confusion matrix. Phân biệt HSV/HOG/LBP; giải thích SVM baseline, embedding, Logistic Regression, CNN, logits, loss, gradient, optimizer, freeze/unfreeze. Trình bày 4 thí nghiệm chéo miền, cách lấy 10% train đích, giới hạn Grad-CAM và cách chọn ngưỡng MVP. Chỉ chuyển từ hiểu lý thuyết sang kết luận thực nghiệm khi có kết quả kiểm chứng.
-
-**Phương pháp nhóm hai người:** một người giải thích lại bằng ngôn ngữ của mình cho người kia, người nghe hỏi tại sao và yêu cầu ví dụ. Sau đó đổi vai. Nếu trả lời sai, quay lại đúng mục và thử lại. Tuần 1 ưu tiên mục 1–4 và bài tensor 2×2; các mục 5–8 là tài liệu học dần theo các tuần, không phải công việc đã hoàn thành.

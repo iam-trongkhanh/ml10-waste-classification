@@ -1,0 +1,10 @@
+true_label,cardboard,food organics,glass,metal,miscellaneous trash,paper,plastic,textile trash,vegetation
+cardboard,62,0,0,5,1,1,1,0,0
+food organics,0,57,0,0,0,0,3,0,1
+glass,0,0,57,3,1,0,0,0,0
+metal,0,0,1,104,3,0,7,1,0
+miscellaneous trash,2,0,0,2,64,0,2,6,0
+paper,5,0,1,1,1,64,2,1,0
+plastic,5,0,2,9,4,1,119,0,0
+textile trash,0,0,0,0,2,2,0,43,1
+vegetation,0,2,0,0,1,0,0,0,63
