@@ -1,36 +1,24 @@
-# ML10 · Phân loại rác trong điều kiện thực tế
+# ML10 — Phân loại rác trong điều kiện thực tế
 
-**Học máy ML10 · Lê Trọng Khánh và Trần Gia Huy**
-[Kho mã của nhóm](https://github.com/iam-trongkhanh/ml10-waste-classification) · [Đề xuất](docs/DE_XUAT_TUAN_1.pdf) · [Báo cáo giữa kỳ](docs/BAO_CAO_MOC_2_3.pdf) · [5 slide](reports/ML10_Giua_ky.pptx)
+**Bài toán:** chụp một vật rác → nhận diện loại rác, mức điểm, vùng ảnh ảnh hưởng và gợi ý bỏ thùng. Kiểm tra thêm máy có nhận ra vật khi đổi từ nền trắng sang bãi rác thật không.
 
-Một chiếc lon bị móp trên nền bê tông có thể trông rất khác chiếc lon trên nền trắng. Nhóm nghiên cứu hai câu hỏi. Mô hình phân biệt chín loại rác trong ảnh thực tế tốt đến đâu? Khi đổi môi trường chụp mà vật liệu vẫn giống nhau, điểm giảm bao nhiêu?
+**Bắt đầu tại đây:** [Tài liệu học ngắn, tiếng Việt trước](docs/HOC_TU_NEN_TANG.md). Đọc từ mục 1, không cần biết trước các chữ viết tắt.
 
-## Bài nộp và tài liệu học
-
-| Mốc | Tài liệu | Câu hỏi cần trả lời |
+| Thứ tự | Tài liệu | Hiểu gì? |
 |---|---|---|
-| 1 | [Đề xuất 3 trang](docs/DE_XUAT_TUAN_1.pdf) · [Notebook dữ liệu](notebooks/00_week1.ipynb) · [Từ điển](docs/TU_DIEN_DU_LIEU.md) | Mỗi ảnh là gì, nhãn lấy ở đâu và vì sao tách hai nguồn? |
-| 2 | [Notebook EDA](notebooks/01_week2_pipeline.ipynb) | Có lớp hiếm, ảnh bất thường hoặc gần trùng không? Chia dữ liệu thế nào để tránh học thuộc? |
-| 3 | [Notebook thực nghiệm](notebooks/02_week3_pipeline.ipynb) · [Báo cáo](docs/BAO_CAO_MOC_2_3.pdf) · [Slide PDF](reports/ML10_Giua_ky.pdf) | Cách học nào tốt hơn trên cùng tập ảnh? Vì sao đổi môi trường có thể gây sai? |
+| 1 | [Bài toán, dữ liệu và đặc trưng](docs/HOC_TU_NEN_TANG.md) | 7.279 ảnh; 9 loại; máy nhìn thấy số màu nào, xử lý ra sao |
+| 2 | [Sổ tay dữ liệu](notebooks/00_week1.ipynb) · [Khám phá ảnh](notebooks/01_week2_pipeline.ipynb) | Hình thật, chia tập, ảnh trùng, đặc trưng |
+| 3 | [Sổ tay thực nghiệm](notebooks/02_week3_pipeline.ipynb) | Các mô hình, cách tính điểm, đổi môi trường |
+| 4 | [Đối chiếu đề cương](docs/DOI_CHIEU_DE_CUONG.md) | Toàn bộ 7 bước, 5 mốc và 8 sản phẩm |
+| 5 | [Việc còn thiếu ở mốc 4–5](docs/HOAN_TAT_MOC_4_5.md) | Test cuối, ảnh quanh trường, ứng dụng, báo cáo cuối |
 
-Để ôn vấn đáp, đọc [Giải thích từ nền tảng](docs/HOC_TU_NEN_TANG.md), [phân công](docs/KE_HOACH.md) và mở [30 dự đoán sai kèm vùng chú ý](reports/demo/error_review_30.html) bằng trình duyệt. Các notebook đã lưu kết quả. Mở trực tiếp để đọc. Muốn tính lại các bảng, dùng môi trường đầy đủ bên dưới.
+Nhánh học giữ nguyên dữ liệu, mã và kết quả đã có. Không chạy lại huấn luyện. Các sổ tay gốc đã chạy được giữ đầy đủ hình; hai sổ tay tóm tắt mới dùng bảng đã lưu để học dễ hơn. Trọng số/app chưa có trong kho; chưa có kết quả kiểm tra cuối hay 45 ảnh tự chụp.
 
-## Cách đọc kết quả
+## Đọc kết quả nhanh
 
-Đã kiểm kê 4.752 ảnh RealWaste và 2.527 ảnh TrashNet. Không có ảnh lỗi khi đọc. Ba bản sao trùng từng byte được giữ trong cùng nhóm với ảnh tương ứng. Bảng chia [mốc 2](reports/week2/split_manifest.csv) ban đầu giữ nhóm. [Phiên bản thí nghiệm chính](reports/realwaste/manifest.csv) giữ nguyên toàn bộ test, cân đối lại train và validation theo nguồn và nhãn trong phần còn lại, không tách nhóm ảnh gần trùng. Tỷ lệ trên từng lớp chỉ xấp xỉ 70/15/15.
+RealWaste 4.752 ảnh (9 loại), TrashNet 2.527 ảnh (6 loại, 5 chung). Tập chính RealWaste 3.324 học, 713 chọn mô hình, 715 kiểm tra cuối chưa chấm. F1 trung bình theo lớp của EfficientNet-B0 là 90,36% và MobileNetV3-Large là 89,37% trên tập chọn mô hình. Đổi nguồn từ TrashNet sang RealWaste giảm 92,02% xuống 54,55% ở phép thử 5 loại. Thêm 215 ảnh học có nhãn RealWaste nâng lên 76,65%.
 
-| Phương pháp trên RealWaste, 9 lớp | Macro-F1 | Tỷ lệ đúng |
-|---|---:|---:|
-| SVM với HSV, HOG, LBP | 73,32% | 73,49% |
-| Đặc trưng MobileNetV3 và hồi quy logistic | 85,96% | 85,69% |
-| MobileNetV3-Large tinh chỉnh, dùng cho Gom | 89,37% | 88,78% |
-| EfficientNet-B0 tinh chỉnh | 90,36% | 90,04% |
-
-Cùng 3.324 ảnh học và 713 ảnh validation. Macro-F1 cho mỗi lớp trọng số bằng nhau. Tỷ lệ đúng đếm số ảnh nhận diện đúng trên toàn bộ ảnh. [Bảng đủ 11 cấu hình](reports/realwaste/validation.csv) và [các lần dò tham số](reports/realwaste/trials.csv) cho thấy kết quả từng cách. EfficientNet-B0 đứng đầu ở lần chạy này. Khoảng tin cậy 95% cho chênh lệch Macro-F1 giữa hai mạng có chứa 0. Gom dùng MobileNetV3-Large vì đã kiểm tra cả tốc độ CPU, ngưỡng và Grad-CAM trên cấu hình đó.
-
-**Thí nghiệm chéo miền** dùng năm nhãn chung, mỗi lần học từ một nguồn. Với cùng bộ trích đặc trưng và hồi quy logistic, khi học trên TrashNet, Macro-F1 đạt 92,02% trên TrashNet và 54,55% trên RealWaste. Thêm 215 ảnh học có nhãn từ RealWaste nâng điểm trên RealWaste lên 76,65%. Xem [bốn tổ hợp và hai cách cải thiện](reports/demo/cross_domain.csv). Kết quả [thăm dò cũ](outputs_week3/results/week3_eval_val.csv) trên 810 ảnh trộn hai nguồn được giữ để đối chiếu lịch sử.
-
-**Phạm vi.** Toàn bộ điểm trên là validation. Tập test chưa được dùng để chọn mô hình. Kết quả cuối và đánh giá ít nhất 45 ảnh tự chụp quanh trường là phần việc tiếp theo. Các ảnh mẫu của ứng dụng đến từ RealWaste.
+[Đề xuất](docs/DE_XUAT_TUAN_1.pdf) · [Báo cáo giữa kỳ](docs/BAO_CAO_MOC_2_3.pdf) · [5 slide giữa kỳ](reports/ML10_Giua_ky.pdf). Chưa xuất bản báo cáo và slide cuối.
 
 ## Chạy lại thí nghiệm
 
