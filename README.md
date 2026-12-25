@@ -7,8 +7,8 @@
 | Thứ tự | Tài liệu | Hiểu gì? |
 |---|---|---|
 | 1 | [Bài toán, dữ liệu và đặc trưng](docs/HOC_TU_NEN_TANG.md) | 7.279 ảnh; 9 loại; máy nhìn thấy số màu nào, xử lý ra sao |
-| 2 | [Sổ tay dữ liệu](notebooks/00_week1.ipynb) · [Khám phá ảnh](notebooks/01_week2_pipeline.ipynb) | Hình thật, chia tập, ảnh trùng, đặc trưng |
-| 3 | [Sổ tay thực nghiệm](notebooks/02_week3_pipeline.ipynb) | Các mô hình, cách tính điểm, đổi môi trường |
+| 2 | [Sổ tay học ngắn: dữ liệu và khám phá](notebooks/01_HOC_DU_LIEU.ipynb) · [Hình gốc](notebooks/01_week2_pipeline.ipynb) | Hình thật, chia tập, ảnh trùng, đặc trưng |
+| 3 | [Sổ tay học ngắn: mô hình và kết quả](notebooks/02_HOC_MO_HINH.ipynb) · [Thực nghiệm gốc](notebooks/02_week3_pipeline.ipynb) | Các mô hình, cách tính điểm, đổi môi trường |
 | 4 | [Đối chiếu đề cương](docs/DOI_CHIEU_DE_CUONG.md) | Toàn bộ 7 bước, 5 mốc và 8 sản phẩm |
 | 5 | [Việc còn thiếu ở mốc 4–5](docs/HOAN_TAT_MOC_4_5.md) | Test cuối, ảnh quanh trường, ứng dụng, báo cáo cuối |
 
