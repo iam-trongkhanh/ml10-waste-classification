@@ -223,7 +223,7 @@ Bản đồ vùng ảnh ảnh hưởng (Grad-CAM) lấy độ nhạy điểm c�
 
 Trọng số MobileNet ghi nhận 16,27 MiB. Trên CPU Apple M2 Pro, 30 ảnh, 4 luồng: trung vị 12,2 ms, 95% số lần khoảng 20,3 ms trở xuống, gồm tạo bản đồ và mã hóa ảnh, không tính tải ảnh/giao diện. [Thẻ mô hình](../models/README.md).
 
-**Chưa hoàn thành:** kho này chưa có trọng số và mã ứng dụng chạy được (ghi là lưu riêng); chưa chấm 715 ảnh kiểm tra RealWaste; chưa có 45 ảnh tự chụp quanh trường. Không tự tạo điểm kiểm tra hoặc ảnh tự chụp giả. Báo cáo giữa kỳ và 5 slide hiện có không phải báo cáo cuối 15–25 trang và 10–15 slide. Xem [đối chiếu đề cương](DOI_CHIEU_DE_CUONG.md) và [kế hoạch hoàn tất](HOAN_TAT_MOC_4_5.md).
+**Chưa hoàn thành:** kho này chưa có trọng số và mã ứng dụng chạy được (ghi là lưu riêng); chưa chấm 715 ảnh kiểm tra RealWaste; chưa có 45 ảnh tự chụp quanh trường. Không tự tạo điểm kiểm tra hoặc ảnh tự chụp giả. Báo cáo giữa kỳ và 5 slide hiện có không phải báo cáo cuối 15–25 trang và 10–15 slide. Xem [đối chiếu đề cương](DOI_CHIEU_DE_CUONG_4.md) và [kế hoạch hoàn tất](HOAN_TAT_CONG_VIEC_5.md).
 
 ## 10. Ba câu cô có thể hỏi ngay
 

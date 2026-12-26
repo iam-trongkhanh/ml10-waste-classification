@@ -2,15 +2,17 @@
 
 **Bài toán:** chụp một vật rác → nhận diện loại rác, mức điểm, vùng ảnh ảnh hưởng và gợi ý bỏ thùng. Kiểm tra thêm máy có nhận ra vật khi đổi từ nền trắng sang bãi rác thật không.
 
-**Bắt đầu tại đây:** [Tài liệu học ngắn, tiếng Việt trước](docs/HOC_TU_NEN_TANG.md). Đọc từ mục 1, không cần biết trước các chữ viết tắt.
+**Bắt đầu tại đây:** [HOC_TU_NEN_TANG_1.md](docs/HOC_TU_NEN_TANG_1.md). Đọc từ mục 1, không cần biết trước các chữ viết tắt.
+
+Đọc theo số ở cuối tên file: 1 → 2 → 3; sau đó xem 4 và 5 để kiểm tra yêu cầu và công việc còn thiếu.
 
 | Thứ tự | Tài liệu | Hiểu gì? |
 |---|---|---|
-| 1 | [Bài toán, dữ liệu và đặc trưng](docs/HOC_TU_NEN_TANG.md) | 7.279 ảnh; 9 loại; máy nhìn thấy số màu nào, xử lý ra sao |
-| 2 | [Sổ tay học ngắn: dữ liệu và khám phá](notebooks/01_HOC_DU_LIEU.ipynb) · [Hình gốc](notebooks/01_week2_pipeline.ipynb) | Hình thật, chia tập, ảnh trùng, đặc trưng |
-| 3 | [Sổ tay học ngắn: mô hình và kết quả](notebooks/02_HOC_MO_HINH.ipynb) · [Thực nghiệm gốc](notebooks/02_week3_pipeline.ipynb) | Các mô hình, cách tính điểm, đổi môi trường |
-| 4 | [Đối chiếu đề cương](docs/DOI_CHIEU_DE_CUONG.md) | Toàn bộ 7 bước, 5 mốc và 8 sản phẩm |
-| 5 | [Việc còn thiếu ở mốc 4–5](docs/HOAN_TAT_MOC_4_5.md) | Test cuối, ảnh quanh trường, ứng dụng, báo cáo cuối |
+| 1 | [Bài toán, dữ liệu và đặc trưng](docs/HOC_TU_NEN_TANG_1.md) | 7.279 ảnh; 9 loại; máy nhìn thấy số màu nào, xử lý ra sao |
+| 2 | [HOC_DU_LIEU_2.ipynb](notebooks/HOC_DU_LIEU_2.ipynb) · [Hình gốc](notebooks/01_week2_pipeline.ipynb) | Hình thật, chia tập, ảnh trùng, đặc trưng |
+| 3 | [HOC_MO_HINH_3.ipynb](notebooks/HOC_MO_HINH_3.ipynb) · [Thực nghiệm gốc](notebooks/02_week3_pipeline.ipynb) | Các mô hình, cách tính điểm, đổi môi trường |
+| 4 | [DOI_CHIEU_DE_CUONG_4.md](docs/DOI_CHIEU_DE_CUONG_4.md) | Toàn bộ 7 bước, 5 mốc và 8 sản phẩm |
+| 5 | [HOAN_TAT_CONG_VIEC_5.md](docs/HOAN_TAT_CONG_VIEC_5.md) | Test cuối, ảnh quanh trường, ứng dụng, báo cáo cuối |
 
 Nhánh học giữ nguyên dữ liệu, mã và kết quả đã có. Không chạy lại huấn luyện. Các sổ tay gốc đã chạy được giữ đầy đủ hình; hai sổ tay tóm tắt mới dùng bảng đã lưu để học dễ hơn. Trọng số/app chưa có trong kho; chưa có kết quả kiểm tra cuối hay 45 ảnh tự chụp.
 

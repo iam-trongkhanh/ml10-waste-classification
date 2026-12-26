@@ -1,6 +1,6 @@
 # Từ điển dữ liệu
 
-Mỗi tệp ảnh là một mẫu. Đầu vào X là mảng số màu đỏ, lục, lam (RGB) sau tiền xử lý; đáp án y là loại rác lấy từ tên thư mục. Tên tệp, thư mục, nguồn ảnh và mã băm chỉ để quản lý/chia tập, không đưa vào mô hình dự đoán. Đọc [tài liệu học](HOC_TU_NEN_TANG.md) trước.
+Mỗi tệp ảnh là một mẫu. Đầu vào X là mảng số màu đỏ, lục, lam (RGB) sau tiền xử lý; đáp án y là loại rác lấy từ tên thư mục. Tên tệp, thư mục, nguồn ảnh và mã băm chỉ để quản lý/chia tập, không đưa vào mô hình dự đoán. Đọc [tài liệu học](HOC_TU_NEN_TANG_1.md) trước.
 
 | Nhãn trong dữ liệu | Loại rác tiếng Việt / ví dụ | RealWaste | TrashNet | Chung |
 |---|---|---:|---:|---|
