@@ -1,5 +1,8 @@
 # ML10 — Hiểu bài toán, dữ liệu và kết quả trước khi học thuật toán
 
+**Sắp vấn đáp cuối môn?** Đọc [file ôn vấn đáp số 14](ON_VAN_DAP_CUOI_MON_14.md) trước. File này vẫn là tài liệu nền tảng; yêu cầu mới của cô nằm ở file 6–11.
+
+
 ## 1. Đề tài làm gì? Dùng để làm gì?
 
 **Phân loại rác từ ảnh chụp, kể cả khi môi trường chụp thay đổi.**

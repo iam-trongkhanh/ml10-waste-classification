@@ -4,6 +4,8 @@
 
 **Bắt đầu tại đây:** [HOC_TU_NEN_TANG_1.md](docs/HOC_TU_NEN_TANG_1.md). Đọc từ mục 1, không cần biết trước các chữ viết tắt.
 
+**Ôn vấn đáp cuối môn:** [ON_VAN_DAP_CUOI_MON_14.md](docs/ON_VAN_DAP_CUOI_MON_14.md) — câu hỏi, câu trả lời ngắn, yêu cầu mới, đóng góp, số liệu thật và cách demo. Nếu sắp thi, đọc file này trước.
+
 Đọc theo số ở cuối tên file: 1 → 2 → 3; sau đó xem 4 và 5 để kiểm tra yêu cầu và công việc còn thiếu.
 
 | Thứ tự | Tài liệu | Hiểu gì? |
