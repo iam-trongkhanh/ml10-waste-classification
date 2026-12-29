@@ -1,0 +1,10 @@
+{
+  "count": 715,
+  "correct": 677,
+  "accuracy": 0.9468531468531468,
+  "macro_f1": 0.9502473632682525,
+  "macro_precision": 0.9500758465042595,
+  "macro_recall": 0.9508434474543264,
+  "elapsed_seconds": 31.76621612499997,
+  "predictions_sha256": "2d3978833ad60740425c0a48e8d94319c822bfc52beacdcb3e7454ffb7c65966"
+}

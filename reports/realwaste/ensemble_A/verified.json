@@ -1,0 +1,51 @@
+{
+  "validation": {
+    "count": 713,
+    "correct": 679,
+    "accuracy": 0.9523141654978962,
+    "macro_f1": 0.9523799617388408,
+    "macro_precision": 0.9512913601234148,
+    "macro_recall": 0.9537787279580144,
+    "max_abs_probability_diff_vs_actions": 9.450798034160712e-07
+  },
+  "lock_sha256": "16b0e2abaaf406da5304b96a7872bb5aefffdb08e554814148e81da7e1210b41",
+  "checkpoints": [
+    {
+      "seed": 0,
+      "artifact_id": 18161297099,
+      "sha256": "69106ed4cfd9f09c2d99d23d63c3a3fb9026c5b59dec0a8c98b68b77d3f910b3"
+    },
+    {
+      "seed": 1,
+      "artifact_id": 18162853475,
+      "sha256": "d34a8d47ee40fd41374b2bc40c74b86b75b3ccd72b6e6d8c2b6fe9b32ec7e39e"
+    },
+    {
+      "seed": 2,
+      "artifact_id": 18164226756,
+      "sha256": "3ddf9229aee6047b448b8c31638e231642cd8366fffdfc30f653deed26784544"
+    }
+  ],
+  "archives": {
+    "18161297099": "61fcc8d3b8f8a1ad9423cb24f99de357bb1e16727b0fe2ae341829627297e622",
+    "18162853475": "1403d0075b47d42fc37b7a4f19261461cb6ba442886b10a335bf1a92d626b9af",
+    "18164226756": "9c96316cb43be9a09269730817c21fce464c0737ee7102bd32f44b5888372096",
+    "18168507207": "aff94124f326b7f9388b6dba1f04b1e9006fbee93e86d84113be519bff0e3fe6"
+  },
+  "inference": {
+    "implementation": "src/week3/multiscale_validation.py",
+    "source_commit": "9bf8fa879edc51e7aa69340ac2212246cc2559c1",
+    "scales": [
+      224,
+      256,
+      288
+    ],
+    "flip_tta": true,
+    "contrast": false,
+    "aggregation": "equal mean of softmax probabilities across all 18 views",
+    "prediction": "argmax"
+  },
+  "manifest_sha256": "e6ecabef786064b6e30f475fb5f64099bdce25cf7e175fb4afca1b2c5c41ca02",
+  "device": "mps",
+  "torch": "2.16.0"
+}

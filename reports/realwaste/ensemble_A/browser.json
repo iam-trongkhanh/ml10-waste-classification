@@ -1,0 +1,22 @@
+{
+  "chrome": "159.0.8154.113",
+  "cold_to_display_ms": 1228,
+  "validation_images": 9,
+  "max_probability_delta": 3.2087319987161855e-07,
+  "with_models_loaded_ms": [
+    928,
+    901,
+    903,
+    893,
+    892,
+    891,
+    905,
+    910,
+    914
+  ],
+  "median_ms": 903,
+  "gradcam": true,
+  "model_failure_and_retry": true,
+  "phone_layout": true,
+  "detection_categories": 3
+}

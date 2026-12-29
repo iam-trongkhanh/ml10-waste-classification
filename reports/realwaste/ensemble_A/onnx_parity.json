@@ -1,0 +1,86 @@
+{
+  "onnxruntime": "1.32.0",
+  "per_member": [
+    {
+      "seed": 0,
+      "size": 224,
+      "max_prob_delta": 1.3271346688270569e-08,
+      "max_gradcam_delta": 5.960464477539062e-07
+    },
+    {
+      "seed": 0,
+      "size": 256,
+      "max_prob_delta": 2.384185791015625e-07,
+      "max_gradcam_delta": 7.003545761108398e-07
+    },
+    {
+      "seed": 0,
+      "size": 288,
+      "max_prob_delta": 1.0244548320770264e-08,
+      "max_gradcam_delta": 2.682209014892578e-07
+    },
+    {
+      "seed": 1,
+      "size": 224,
+      "max_prob_delta": 9.313225746154785e-09,
+      "max_gradcam_delta": 5.662441253662109e-07
+    },
+    {
+      "seed": 1,
+      "size": 256,
+      "max_prob_delta": 1.1920928955078125e-07,
+      "max_gradcam_delta": 5.21540641784668e-07
+    },
+    {
+      "seed": 1,
+      "size": 288,
+      "max_prob_delta": 1.1920928955078125e-07,
+      "max_gradcam_delta": 3.427267074584961e-07
+    },
+    {
+      "seed": 2,
+      "size": 224,
+      "max_prob_delta": 1.1920928955078125e-07,
+      "max_gradcam_delta": 7.450580596923828e-07
+    },
+    {
+      "seed": 2,
+      "size": 256,
+      "max_prob_delta": 1.6298145055770874e-08,
+      "max_gradcam_delta": 6.556510925292969e-07
+    },
+    {
+      "seed": 2,
+      "size": 288,
+      "max_prob_delta": 1.1920928955078125e-07,
+      "max_gradcam_delta": 5.21540641784668e-07
+    }
+  ],
+  "ensemble": {
+    "images": 715,
+    "matching_labels": 715,
+    "max_abs_diff": 1.6118309020818344e-06,
+    "mean_abs_diff": 1.698106144239591e-08,
+    "elapsed_seconds": 167.427120542
+  },
+  "members": [
+    {
+      "seed": 0,
+      "file": "A-seed0.onnx",
+      "sha256": "38389f24cb00082f9acafa931dafe5ca40240905b626686fc49bc9d983aac053",
+      "size_bytes": 16110108
+    },
+    {
+      "seed": 1,
+      "file": "A-seed1.onnx",
+      "sha256": "df5ef8e1bbb4b04d94c4ea8f017b478b744cb3b7b4d297032496523641bbc773",
+      "size_bytes": 16110108
+    },
+    {
+      "seed": 2,
+      "file": "A-seed2.onnx",
+      "sha256": "eed0cd5ca26548c77b0a0634d9e2eff45f6f6586c76dc6e7b8d5745a7ad6110f",
+      "size_bytes": 16110108
+    }
+  ]
+}

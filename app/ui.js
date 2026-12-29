@@ -115,7 +115,7 @@ function render(result) {
     '<div class="score"><span>' + guide[label][0] + '</span><strong>' + percent(score) + '</strong><div><i style="width:' + (score * 100) + '%"></i></div></div>').join('');
   $('summary').innerHTML = '<h3>' + headline + '</h3>' + advice + '<h4>Ba dự đoán cao nhất</h4>' + bars +
     '<p class="note">Điểm thể hiện mức ưu tiên giữa 9 loại rác. Vật ngoài danh sách vẫn có thể nhận điểm cao.</p>';
-  heatCaption = 'Vùng màu nóng ảnh hưởng nhiều hơn đến dự đoán “' + label + '”. Màu sắc không xác định chính xác đường viền vật.';
+  heatCaption = 'Grad-CAM trung bình của 18 lượt xem cho lớp “' + label + '”. Vùng nóng không thể hiện đường viền vật.';
   $('heat').src = result.heatmap;
   $('switch').hidden = !result.heatmap;
 }
@@ -155,7 +155,7 @@ async function start(file, caption) {
   } catch (err) {
     if (current === requestId) fail(multi
       ? 'Không chạy được mô hình phát hiện. Hãy kiểm tra kết nối, tải lại trang hoặc chọn “Một vật”.'
-      : 'Chưa phân tích được ảnh. Kiểm tra mạng rồi thử lại bằng ảnh khác.');
+      : 'Không tải hoặc chạy được đủ ba mô hình. Kiểm tra kết nối rồi chọn lại ảnh.');
   }
 }
 $('pick').onclick = () => $('file').click();
@@ -251,11 +251,13 @@ $('about').onclick = async () => {
     const m = await server.information();
     if ($('dialogTitle').textContent !== 'Về mô hình') return;
     if (m.error) { $('dialogBody').textContent = m.error; return; }
+    const metric=x=>(100*x).toFixed(3).replace('.',',')+'%';
     $('dialogBody').innerHTML =
-      '<p>Gom dùng <strong>MobileNetV3-Large</strong>, một mạng nhận diện ảnh đã học trước và được tinh chỉnh trên '+m.train_count.toLocaleString('vi-VN')+' ảnh RealWaste thuộc 9 loại rác.</p>'+
-      '<p>Trên '+m.val_count+' ảnh dùng để chọn mô hình (validation), Macro-F1 đạt <strong>'+percent(m.val_macro_f1)+'</strong>. Chỉ số này cho mỗi loại rác trọng số ngang nhau. Tỉ lệ phân loại đúng là '+percent(m.val_accuracy)+'.</p>'+
+      '<p>Gom kết hợp <strong>ba mạng EfficientNet-B0</strong> đã tinh chỉnh trên '+m.train_count.toLocaleString('vi-VN')+' ảnh RealWaste thuộc 9 loại rác. Mỗi mạng xem ảnh gốc và ảnh lật ngang ở ba kích thước 224, 256 và 288 pixel. Gom lấy trung bình xác suất của cả 18 lượt.</p>'+
+      '<p>Trên '+m.val_count+' ảnh chọn mô hình (validation), Macro-F1 đạt <strong>'+metric(m.val_macro_f1)+'</strong> và tỉ lệ đúng đạt '+metric(m.val_accuracy)+'. Macro-F1 cho mỗi loại rác trọng số ngang nhau.</p>'+
+      '<p>Trên '+m.test_count+' ảnh kiểm tra độc lập (test), Macro-F1 đạt <strong>'+metric(m.test_macro_f1)+'</strong> và tỉ lệ đúng đạt '+metric(m.test_accuracy)+'.</p>'+
       '<p>Nếu điểm cao nhất dưới '+percent(m.threshold)+' hoặc ảnh thiếu chi tiết, Gom sẽ báo <strong>chưa chắc chắn</strong>. Điểm này không đảm bảo kết quả đúng.</p>'+
-      '<p><strong>Grad-CAM</strong> tô màu vùng ảnh góp phần vào dự đoán. Nếu vùng nóng nằm trên nền, hãy thử chụp lại với nền khác.</p>'+
+      '<p><strong>Grad-CAM</strong> tô vùng ảnh ủng hộ lớp được chọn. Gom lấy trung bình 18 bản đồ sau khi đưa về cùng chiều. Đây là cách tổng hợp từng lượt, không đo trực tiếp độ nhạy của xác suất cuối.</p>'+
       '<p>Mỗi ảnh chỉ nên có một vật. Cách thu gom còn phụ thuộc vào độ sạch, chất liệu và quy định địa phương.</p>';
   } catch { $('dialogBody').textContent = 'Chưa đọc được thông tin mô hình. Hãy thử lại.'; }
 };

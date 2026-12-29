@@ -1,5 +1,5 @@
 {
-  "model": "MobileNetV3-Large",
+  "model": "EfficientNet-B0 × 3",
   "classes": [
     "cardboard",
     "food organics",
@@ -11,18 +11,50 @@
     "textile trash",
     "vegetation"
   ],
-  "threshold": 0.55,
-  "val_macro_f1": 0.8936713642246793,
-  "val_accuracy": 0.8877980364656382,
-  "val_count": 713,
   "train_count": 3324,
-  "val_correct": 633,
-  "accepted": 686,
-  "accepted_accuracy": 0.9067055393586005,
-  "coverage": 0.9621318373071529,
-  "size_bytes": 17058747,
-  "sha256": "18e5aa61f15904814d13b3855b1dc6584c66055e97bdcc3543f22670e8ce975c",
-  "manifest_sha256": "e6ecabef786064b6e30f475fb5f64099bdce25cf7e175fb4afca1b2c5c41ca02",
-  "torch": "2.16.0",
-  "torchvision": "0.29.2"
+  "val_count": 713,
+  "val_macro_f1": 0.9523799617388408,
+  "val_accuracy": 0.9523141654978962,
+  "test_count": 715,
+  "test_macro_f1": 0.9502473632682525,
+  "test_accuracy": 0.9468531468531468,
+  "threshold": 0.55,
+  "scales": [
+    224,
+    256,
+    288
+  ],
+  "flip_tta": true,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "members": [
+    {
+      "seed": 0,
+      "file": "A-seed0.onnx",
+      "sha256": "38389f24cb00082f9acafa931dafe5ca40240905b626686fc49bc9d983aac053",
+      "size_bytes": 16110108
+    },
+    {
+      "seed": 1,
+      "file": "A-seed1.onnx",
+      "sha256": "df5ef8e1bbb4b04d94c4ea8f017b478b744cb3b7b4d297032496523641bbc773",
+      "size_bytes": 16110108
+    },
+    {
+      "seed": 2,
+      "file": "A-seed2.onnx",
+      "sha256": "eed0cd5ca26548c77b0a0634d9e2eff45f6f6586c76dc6e7b8d5745a7ad6110f",
+      "size_bytes": 16110108
+    }
+  ],
+  "size_bytes": 48330324,
+  "lock_sha256": "16b0e2abaaf406da5304b96a7872bb5aefffdb08e554814148e81da7e1210b41"
 }
