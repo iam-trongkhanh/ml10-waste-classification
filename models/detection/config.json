@@ -1,0 +1,19 @@
+{
+  "model": "baseline",
+  "epoch": 7,
+  "threshold": 0.27,
+  "labels": [
+    "cardboard",
+    "food organics",
+    "glass",
+    "metal",
+    "miscellaneous trash",
+    "paper",
+    "plastic",
+    "textile trash",
+    "vegetation"
+  ],
+  "input_size": 320,
+  "nms_iou": 0.45,
+  "max_detections": 100
+}

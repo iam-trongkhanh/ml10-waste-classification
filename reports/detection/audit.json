@@ -1,0 +1,168 @@
+{
+  "source_images": 1500,
+  "source_boxes": 4784,
+  "filtered": {
+    "no_640": 466
+  },
+  "excluded": [
+    [
+      1305,
+      "duplicate",
+      1173
+    ]
+  ],
+  "clipped_ids": [
+    371,
+    387,
+    707
+  ],
+  "pairs": [
+    [
+      1081,
+      1110,
+      2
+    ],
+    [
+      1084,
+      1147,
+      8
+    ],
+    [
+      1131,
+      1157,
+      0
+    ]
+  ],
+  "groups": 1030,
+  "splits": {
+    "train": {
+      "images": 722,
+      "multi": 453,
+      "objects": 2337,
+      "small": 1702,
+      "classes": {
+        "cardboard": 147,
+        "food organics": 6,
+        "glass": 125,
+        "metal": 315,
+        "miscellaneous trash": 686,
+        "paper": 120,
+        "plastic": 938,
+        "textile trash": 0,
+        "vegetation": 0
+      }
+    },
+    "val": {
+      "images": 152,
+      "multi": 92,
+      "objects": 459,
+      "small": 323,
+      "classes": {
+        "cardboard": 19,
+        "food organics": 1,
+        "glass": 39,
+        "metal": 42,
+        "miscellaneous trash": 132,
+        "paper": 29,
+        "plastic": 197,
+        "textile trash": 0,
+        "vegetation": 0
+      }
+    },
+    "test": {
+      "images": 159,
+      "multi": 106,
+      "objects": 530,
+      "small": 368,
+      "classes": {
+        "cardboard": 36,
+        "food organics": 1,
+        "glass": 23,
+        "metal": 65,
+        "miscellaneous trash": 158,
+        "paper": 24,
+        "plastic": 223,
+        "textile trash": 0,
+        "vegetation": 0
+      }
+    }
+  },
+  "mapping": {
+    "cardboard": [
+      "Toilet tube",
+      "Other carton",
+      "Egg carton",
+      "Drink carton",
+      "Corrugated carton",
+      "Meal carton",
+      "Pizza box"
+    ],
+    "food organics": [
+      "Food waste"
+    ],
+    "glass": [
+      "Glass bottle",
+      "Broken glass",
+      "Glass cup",
+      "Glass jar"
+    ],
+    "metal": [
+      "Aluminium foil",
+      "Metal bottle cap",
+      "Food Can",
+      "Aerosol",
+      "Drink can",
+      "Metal lid",
+      "Pop tab",
+      "Scrap metal"
+    ],
+    "miscellaneous trash": [
+      "Battery",
+      "Aluminium blister pack",
+      "Carded blister pack",
+      "Plastified paper bag",
+      "Crisp packet",
+      "Rope & strings",
+      "Shoe",
+      "Squeezable tube",
+      "Unlabeled litter",
+      "Cigarette"
+    ],
+    "paper": [
+      "Paper cup",
+      "Magazine paper",
+      "Tissues",
+      "Wrapping paper",
+      "Normal paper",
+      "Paper bag",
+      "Paper straw"
+    ],
+    "plastic": [
+      "Other plastic bottle",
+      "Clear plastic bottle",
+      "Plastic bottle cap",
+      "Disposable plastic cup",
+      "Foam cup",
+      "Other plastic cup",
+      "Plastic lid",
+      "Other plastic",
+      "Plastic film",
+      "Six pack rings",
+      "Garbage bag",
+      "Other plastic wrapper",
+      "Single-use carrier bag",
+      "Polypropylene bag",
+      "Spread tub",
+      "Tupperware",
+      "Disposable food container",
+      "Foam food container",
+      "Other plastic container",
+      "Plastic glooves",
+      "Plastic utensils",
+      "Plastic straw",
+      "Styrofoam piece"
+    ],
+    "textile trash": [],
+    "vegetation": []
+  }
+}

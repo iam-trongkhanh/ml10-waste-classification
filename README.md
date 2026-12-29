@@ -1,5 +1,15 @@
 # ML10 — Phân loại rác trong điều kiện thực tế
 
+## Gom · Phát hiện nhiều vật trong một ảnh
+
+[12 · Cách làm và kết quả](docs/PHAT_HIEN_VAT_THE_12.md) · [13 · Notebook](notebooks/PHAT_HIEN_VAT_THE_13.ipynb) · [Mở Google Colab](https://colab.research.google.com/github/iam-trongkhanh/ml10-waste-classification/blob/ml10-rebuild/notebooks/PHAT_HIEN_VAT_THE_13.ipynb) · [Hướng dẫn Gom](app/README.md)
+
+Tại thư mục gốc, chạy `python -m http.server 8000 --bind 127.0.0.1`, mở [Gom](http://127.0.0.1:8000/app/) và chọn **Nhiều vật**. Tải hoặc chụp ảnh để xem khung, loại, điểm và số đếm theo từng loại. Chuyển về **Một vật** để dùng lại bản phân loại và bản đồ vùng ảnh quan trọng.
+
+**Giới hạn của bản thử nghiệm.** Hai cấu hình đã học trên ảnh có khung thật của TACO. Bản mặc định đạt F1 phát hiện **14,89%** trên 159 ảnh kiểm tra ở ngưỡng 27%, chưa đạt 95%. Có dữ liệu cho 7/9 nhóm, thiếu vải và cành lá. Cần kiểm tra lại số đếm bằng mắt. [Xem bảng điểm](reports/detection/metrics.json).
+
+## Phân loại ảnh
+
 **Bài toán:** chụp một vật rác → nhận diện loại rác, mức điểm, vùng ảnh ảnh hưởng và gợi ý bỏ thùng. Kiểm tra thêm máy có nhận ra vật khi đổi từ nền trắng sang bãi rác thật không.
 
 **Bắt đầu tại đây:** [HOC_TU_NEN_TANG_1.md](docs/HOC_TU_NEN_TANG_1.md). Đọc từ mục 1, không cần biết trước các chữ viết tắt.

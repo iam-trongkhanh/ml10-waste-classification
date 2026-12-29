@@ -70,7 +70,7 @@ Cùng cách trích đặc trưng MobileNet đóng băng và logistic. Tăng cư�
 
 **Học bán giám sát (semi-supervised) là gì?** Cho máy biết nhãn 90 ảnh (10 ảnh/lớp), che nhãn 3.234 ảnh train còn lại. Học từ 90 ảnh, tự dự đoán nhãn cho ảnh chưa có nhãn; nhận điểm từ 0,90, tối đa 50 ảnh dự đoán mỗi lớp. Học lại với nhãn thật + nhãn giả. So với chỉ dùng 90 ảnh, cùng seed và validation. Nhãn giả sai có thể làm F1 giảm. Việc thêm 10% ảnh đích *có nhãn thật* ở thử nghiệm cũ không phải bán giám sát. [Code học ít mẫu/bán giám sát](../src/week4_extensions.py).
 
-**Phát hiện vật thể (object detection) khác gì đa nhãn?** Đơn nhãn trả một loại; đa nhãn trả các loại có mặt; phát hiện vật thể trả loại, khung bao và số lượng từng vật. Cần ảnh có nhãn vị trí thật, không thể suy ra khung từ một nhãn RealWaste. Đánh giá bằng độ giao nhau khung dự đoán/khung thật (IoU), Precision, Recall, F1 và mAP (độ chính xác trung bình theo lớp và ngưỡng IoU). Không so trực tiếp F1 phát hiện vật thể với Macro-F1 phân loại. Phần này giao Codex; chưa thấy code/kết quả trên nhánh khi biên tập.
+**Phát hiện vật thể (object detection) khác gì đa nhãn?** Đơn nhãn trả một loại; đa nhãn trả các loại có mặt; phát hiện vật thể trả loại, khung bao và số lượng từng vật. Cần ảnh có nhãn vị trí thật, không thể suy ra khung từ một nhãn RealWaste. Đánh giá bằng độ giao nhau khung dự đoán/khung thật (IoU), Precision, Recall, F1 và mAP (độ chính xác trung bình theo lớp và ngưỡng IoU). Không so trực tiếp F1 phát hiện vật thể với Macro-F1 phân loại. Xem [bài 12](PHAT_HIEN_VAT_THE_12.md). Trên 159 ảnh TACO kiểm tra, Gom đạt F1 phát hiện 14,89% ở ngưỡng 27%. Tỷ lệ tìm được vật nhỏ tăng khi thu khung tham chiếu nhưng chất lượng chung giảm.
 
 ## 6. Câu quan trọng nhất: Em đóng góp gì? F1 tăng do đâu?
 
@@ -112,4 +112,4 @@ Chưa biết cho đến khi đo. F1 trên tập test không bảo đảm ảnh m
 
 **Demo:** mở ứng dụng thật nếu nhóm có bản chạy; thử ảnh một vật, ảnh nhiều vật, ảnh khó; nói rõ chế độ nào đã triển khai. Mở bảng dự đoán và F1, giải thích một ảnh sai. Không diễn giải Grad-CAM (vùng ảnh ảnh hưởng đến dự đoán) là khung phát hiện vật thể.
 
-**Còn thiếu trước nghiệm thu:** kết quả mới 7/9/11, test cuối 715 ảnh, ảnh đa nhãn thật, 45 ảnh quanh trường theo đề cương, phát hiện vật thể, kiểm tra bản Gom thực tế, báo cáo/slide cuối và phân công cá nhân đúng sự thật. Khi có kết quả mới, cập nhật tài liệu này từ CSV/JSON và dự đoán thật, không tự điền số. Đọc [file 1](HOC_TU_NEN_TANG_1.md) nếu cần học công thức chi tiết.
+**Còn thiếu trước nghiệm thu:** kết quả mới 7/9/11, test cuối 715 ảnh, ảnh đa nhãn thật, 45 ảnh quanh trường theo đề cương, cải thiện độ chính xác phát hiện, kiểm tra Gom ngoài thực địa, báo cáo/slide cuối và phân công cá nhân đúng sự thật. Khi có kết quả mới, cập nhật tài liệu này từ CSV/JSON và dự đoán thật, không tự điền số. Đọc [file 1](HOC_TU_NEN_TANG_1.md) nếu cần học công thức chi tiết.

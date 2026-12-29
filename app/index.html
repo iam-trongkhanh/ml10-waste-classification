@@ -1,0 +1,89 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gom · Phân loại rác qua ảnh</title>
+<meta name="description" content="Phân loại rác từ ảnh chụp của bạn. Gom xử lý ngay trên thiết bị và gợi ý cách thu gom.">
+<link rel="icon" href="./gom-assets/gom.svg"><link rel="stylesheet" href="./gom-assets/style.css"></head>
+<body style="margin:0">
+<div id="gom">
+  <header class="topbar"><div class="shell bar">
+    <button id="home" class="brand" aria-label="Gom, về trang phân loại"><img src="./gom-assets/gom.svg" alt="">Gom</button>
+    <nav aria-label="Mục chính">
+      <button id="sortNav" aria-current="page">Phân loại</button>
+      <button id="guideNav">Cẩm nang</button>
+    </nav>
+    <button id="about" aria-label="Về mô hình" class="quiet"><i data-icon="info"></i><span>Về mô hình</span></button>
+  </div></header>
+  <main class="shell">
+    <section id="sortPage">
+      <div id="hero">
+        <div class="intro"><h1>Rác này bỏ đâu?</h1>
+        <p id="introText">Chụp hoặc tải ảnh một món đồ. Gom sẽ gợi ý loại rác và cách xử lý phù hợp.</p></div>
+        <img class="art" src="./gom-assets/hero.png" alt="">
+      </div>
+      <div class="modeBar">
+        <div id="modes" role="group" aria-label="Chế độ nhận diện">
+          <button id="single" aria-pressed="true"><i data-icon="single"></i>Một vật</button>
+          <button id="multi" aria-pressed="false"><i data-icon="multi"></i>Nhiều vật</button>
+        </div>
+        <span id="modeHint">Nhận diện loại rác và gợi ý cách xử lý</span>
+      </div>
+      <div id="feedback" role="alert" hidden></div>
+      <div class="workspace" id="workspace">
+        <section id="inputPanel">
+          <div class="sectionHead"><h2>Ảnh của bạn</h2><button class="action" id="reset" hidden><i data-icon="back"></i>Chọn ảnh khác</button></div>
+          <div id="drop" class="drop">
+            <div class="picIcon"><i data-icon="image"></i><i data-icon="plus"></i></div>
+            <strong>Kéo và thả ảnh vào đây</strong>
+            <span>JPG, PNG hoặc WebP · Tối đa 10 MB</span>
+            <div class="row">
+              <button class="solid" id="pick"><i data-icon="upload"></i>Tải ảnh lên</button>
+              <button class="outline" id="camera"><i data-icon="camera"></i>Chụp ảnh</button>
+            </div>
+          </div>
+          <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <div id="preview" hidden>
+            <div id="frame"><img id="photo" alt="Ảnh đang phân loại"><img id="heat" hidden alt="Vùng ảnh ảnh hưởng đến dự đoán">
+            <canvas id="boxes" aria-hidden="true" hidden></canvas>
+            <div id="switch" hidden><button id="original" aria-pressed="true">Ảnh gốc</button><button id="camMap" aria-pressed="false">Grad-CAM</button></div></div>
+            <p id="caption"></p>
+          </div>
+        </section>
+        <section id="examples">
+          <div class="sectionHead"><h2>Thử với ảnh mẫu</h2><button id="shuffle" class="action"><i data-icon="refresh"></i>Đổi ảnh</button></div>
+          <div id="gallery"></div>
+        </section>
+        <section id="tips" hidden>
+          <div class="sectionHead"><h2>Cách chụp nhiều vật</h2></div>
+          <div class="tipsBody">
+            <p><i data-icon="camera"></i><span><b>Chụp đủ sáng</b>Giữ máy ổn định, lấy nét vào các vật cần đếm.</span></p>
+            <p><i data-icon="multi"></i><span><b>Để từng vật trong khung hình</b>Chụp gần vừa đủ để thấy rõ cả vật nhỏ. Hạn chế để các vật che nhau.</span></p>
+            <p><i data-icon="info"></i><span><b>Kiểm tra lại số lượng</b>Gom có thể bỏ sót hoặc đếm trùng. Bạn có thể điều chỉnh ngưỡng điểm sau khi chụp.</span></p>
+          </div>
+        </section>
+        <section id="results" hidden>
+          <div class="sectionHead"><h2 id="resultTitle">Kết quả phân loại</h2><span id="timing"></span></div>
+          <div id="sensitivity" hidden>
+            <label for="threshold">Ngưỡng tin cậy tối thiểu</label>
+            <output for="threshold" id="cutoff"></output>
+            <input type="range" id="threshold" min="0.001" max="1" step="0.001">
+            <p>Thử nghiệm trên 7 nhóm, chưa có vải và cành lá. Hạ ngưỡng để xem thêm khung, tăng để ẩn dự đoán yếu.</p>
+          </div>
+          <div id="summary" aria-live="polite" aria-atomic="true"></div>
+        </section>
+      </div>
+      <div class="footnote"><i data-icon="lock"></i>Gom xử lý ảnh trên thiết bị của bạn. Ảnh không được gửi lên máy chủ.</div>
+    </section>
+    <section id="guidePage" hidden>
+      <h1>Cẩm nang phân loại</h1>
+      <p>Chọn một nhóm để xem cách xử lý. Hãy kiểm tra quy định của điểm thu gom tại nơi bạn sống.</p>
+      <div id="filters"></div><div id="materials"></div>
+    </section>
+    <footer><span>Gom · Đồ án Học máy ML10</span><span>Ảnh mẫu từ <a href="https://doi.org/10.24432/C5SS4G" target="_blank" rel="noopener">RealWaste</a> · CC BY 4.0</span></footer>
+  </main>
+  <dialog id="modal" aria-labelledby="dialogTitle">
+    <div class="sectionHead"><h2 id="dialogTitle"></h2><button id="closeDialog" aria-label="Đóng"><i data-icon="close"></i></button></div>
+    <div id="dialogBody"></div>
+    <div id="capture" hidden><video id="video" autoplay playsinline muted></video>
+    <button class="solid" id="snap" disabled><i data-icon="camera"></i>Chụp và phân loại</button></div>
+  </dialog>
+</div>
+<script src="./ort.wasm.min.js"></script><script src="./runtime.js"></script><script src="./detector.js"></script><script src="./ui.js"></script></body></html>

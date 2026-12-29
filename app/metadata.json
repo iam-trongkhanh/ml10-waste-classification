@@ -1,0 +1,28 @@
+{
+  "model": "MobileNetV3-Large",
+  "classes": [
+    "cardboard",
+    "food organics",
+    "glass",
+    "metal",
+    "miscellaneous trash",
+    "paper",
+    "plastic",
+    "textile trash",
+    "vegetation"
+  ],
+  "threshold": 0.55,
+  "val_macro_f1": 0.8936713642246793,
+  "val_accuracy": 0.8877980364656382,
+  "val_count": 713,
+  "train_count": 3324,
+  "val_correct": 633,
+  "accepted": 686,
+  "accepted_accuracy": 0.9067055393586005,
+  "coverage": 0.9621318373071529,
+  "size_bytes": 17058747,
+  "sha256": "18e5aa61f15904814d13b3855b1dc6584c66055e97bdcc3543f22670e8ce975c",
+  "manifest_sha256": "e6ecabef786064b6e30f475fb5f64099bdce25cf7e175fb4afca1b2c5c41ca02",
+  "torch": "2.16.0",
+  "torchvision": "0.29.2"
+}

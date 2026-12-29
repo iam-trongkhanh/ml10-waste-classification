@@ -1,0 +1,4 @@
+# Additional dependencies for Python/Colab. The browser demo needs none.
+onnx>=1.17,<2
+onnxruntime>=1.20,<2
+pycocotools>=2.0.8,<3
