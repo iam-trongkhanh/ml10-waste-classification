@@ -19,3 +19,5 @@ C−A và D−B là ảnh hưởng hàm lỗi; B−A và D−C là ảnh hưởn
 
 ## Chạy
 [Mở notebook số 9 trên Colab](https://colab.research.google.com/github/iam-trongkhanh/ml10-waste-classification/blob/ml10-rebuild/notebooks/TINH_CHINH_DONG_GOP_9.ipynb). Notebook kiểm tra công thức rồi huấn luyện 4 cấu hình × 3 seed, xuất bảng đối chứng. Có thể chạy 1 seed trước để thử môi trường, không coi đó là đủ 3 seed. Chưa có kết quả huấn luyện mới. Nếu cải tiến không tăng F1, báo cáo trung thực và phân tích lỗi.
+
+**Kiểm tra cuối:** notebook 9 có ô FINAL_TEST (mặc định tắt), gọi [final_test.py](../src/week3/final_test.py) sau khi đủ 12 lượt. Chọn cấu hình có trung bình F1 validation cao nhất, lấy seed tốt nhất của cấu hình đó, khóa checkpoint rồi chấm 715 ảnh. Xuất F1, từng lớp, ma trận nhầm lẫn và dự đoán. Không dùng kết quả test để chỉnh lại.
