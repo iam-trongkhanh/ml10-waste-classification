@@ -16,6 +16,10 @@
 
 Nhánh học giữ nguyên dữ liệu, mã và kết quả đã có. Không chạy lại huấn luyện. Các sổ tay gốc đã chạy được giữ đầy đủ hình; hai sổ tay tóm tắt mới dùng bảng đã lưu để học dễ hơn. Trọng số/app chưa có trong kho; chưa có kết quả kiểm tra cuối hay 45 ảnh tự chụp.
 
+## Yêu cầu bổ sung của cô (29/12)
+
+Đọc tiếp [6 — Học phần bổ sung](docs/YEU_CAU_BO_SUNG_6.md) và [7 — Notebook chạy thực nghiệm](notebooks/THUC_NGHIEM_BO_SUNG_7.ipynb) · [Mở Colab](https://colab.research.google.com/github/iam-trongkhanh/ml10-waste-classification/blob/ml10-rebuild/notebooks/THUC_NGHIEM_BO_SUNG_7.ipynb). Đa nhãn, học ít mẫu, học bán giám sát và đối chứng mô hình × tiền xử lý. Chưa có kết quả huấn luyện mới; giữ nguyên 715 ảnh test cuối.
+
 ## Đọc kết quả nhanh
 
 RealWaste 4.752 ảnh (9 loại), TrashNet 2.527 ảnh (6 loại, 5 chung). Tập chính RealWaste 3.324 học, 713 chọn mô hình, 715 kiểm tra cuối chưa chấm. F1 trung bình theo lớp của EfficientNet-B0 là 90,36% và MobileNetV3-Large là 89,37% trên tập chọn mô hình. Đổi nguồn từ TrashNet sang RealWaste giảm 92,02% xuống 54,55% ở phép thử 5 loại. Thêm 215 ảnh học có nhãn RealWaste nâng lên 76,65%.
