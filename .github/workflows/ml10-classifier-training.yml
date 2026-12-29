@@ -1,0 +1,109 @@
+name: ML10 classifier training (one-off)
+on:
+  push:
+    branches: [ml10-rebuild]
+    paths: [.github/workflows/ml10-classifier-training.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ml10-classifier-training-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  train:
+    if: github.ref == 'refs/heads/ml10-rebuild'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        config: [A, B, C, D]
+        seed: [0, 1, 2]
+    env:
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      PYTHONUNBUFFERED: "1"
+      CONFIG: ${{ matrix.config }}
+      SEED: ${{ matrix.seed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU training dependencies
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchvision==0.21.0
+          python -m pip install numpy==2.2.6 pandas==2.2.3 scikit-learn==1.6.1 Pillow==11.2.1
+      - name: Verify loss implementation and download data
+        run: |
+          python -m unittest discover -s tests -p 'test*focal*.py' -v
+          python data/download.py --dataset realwaste
+          python - <<'PY'
+          from pathlib import Path
+          import pandas as pd
+          m=pd.read_csv('reports/realwaste/manifest.csv')
+          assert m.groupby('dup_group').split.nunique().max()==1
+          r=m[m.domain=='realwaste']
+          assert r.split.value_counts().to_dict()=={'train':3324,'val':713,'test':715}
+          assert all((Path('data/raw')/p).is_file() for p in r[r.split.isin(['train','val'])].path)
+          print('Manifest and training images verified')
+          PY
+      - name: Train EfficientNet-B0 on the locked train split
+        shell: bash
+        run: |
+          set -euo pipefail
+          gamma=0
+          extra=()
+          if [[ "$CONFIG" == C || "$CONFIG" == D ]]; then gamma=2; fi
+          if [[ "$CONFIG" == B || "$CONFIG" == D ]]; then extra+=(--contrast); fi
+          mkdir -p "training/$CONFIG/results" "training/$CONFIG/weights"
+          python -u src/week3/transfer.py --manifest reports/realwaste/manifest.csv \
+            --img-root data/raw --domain realwaste --model efficientnet_b0 --seeds "$SEED" \
+            --epochs-head 3 --epochs-ft 20 --patience-head 2 --patience-ft 5 \
+            --unfreeze-last-blocks 0 --rotation 12 --workers 2 --batch-size 32 --device cpu \
+            --focal-gamma "$gamma" --out-dir "training/$CONFIG/results" \
+            --ckpt-dir "training/$CONFIG/weights" "${extra[@]}" 2>&1 | tee "training/$CONFIG/train_seed$SEED.log"
+      - name: Save actual weights and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ml10-${{ matrix.config }}-seed${{ matrix.seed }}
+          path: training/
+          if-no-files-found: warn
+          retention-days: 14
+  summarize:
+    if: always() && github.ref == 'refs/heads/ml10-rebuild'
+    needs: train
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ml10-*-seed*
+          path: training
+          merge-multiple: true
+      - name: Aggregate validation evidence (no test)
+        run: |
+          python - <<'PY'
+          import csv, json, statistics
+          from pathlib import Path
+          rows=[]
+          for p in sorted(Path('training').rglob('*_summary.json')):
+              s=json.loads(p.read_text())
+              rows.append({'config':p.parent.parent.name,'seed':s['seed'],'macro_f1':s['val_macro_f1']})
+          if not rows: raise SystemExit('No completed training results')
+          with open('validation_summary.csv','w') as f:
+              w=csv.DictWriter(f,fieldnames=['config','seed','macro_f1']);w.writeheader();w.writerows(rows)
+          for cfg in 'ABCD':
+              v=[r['macro_f1'] for r in rows if r['config']==cfg]
+              print(cfg, 'completed',len(v),'mean F1',statistics.mean(v) if v else 'not available')
+          print('Completed',len(rows),'/12; test untouched.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validation-summary
+          path: validation_summary.csv
+          retention-days: 14
