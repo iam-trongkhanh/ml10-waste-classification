@@ -32,6 +32,10 @@ Nhánh học giữ nguyên dữ liệu, mã và kết quả đã có. Không ch�
 
 Đọc tiếp [6 — Học phần bổ sung](docs/YEU_CAU_BO_SUNG_6.md) và [7 — Notebook chạy thực nghiệm](notebooks/THUC_NGHIEM_BO_SUNG_7.ipynb) · [Mở Colab](https://colab.research.google.com/github/iam-trongkhanh/ml10-waste-classification/blob/ml10-rebuild/notebooks/THUC_NGHIEM_BO_SUNG_7.ipynb). Đa nhãn, học ít mẫu, học bán giám sát và đối chứng mô hình × tiền xử lý. Chưa có kết quả huấn luyện mới; giữ nguyên 715 ảnh test cuối.
 
+## Chạy nhanh từ trọng số đã học
+
+[Notebook 15 — tiếp tục từ checkpoint 94,40%](notebooks/TINH_CHINH_NHANH_15.ipynb). Kết quả A-seed1 từ [Actions run 52553372311](https://github.com/iam-trongkhanh/ml10-waste-classification/actions/runs/52553372311), validation Macro-F1 94,40% (log làm tròn). Tận dụng artifact đã lưu, đánh giá lại trước khi học thêm tối đa 6 epoch, so dự đoán thường với trung bình ảnh gốc/lật ngang. Đây là thử nghiệm phát triển tiếp, không phải đối chứng 12 lượt ban đầu; chưa chấm test, chưa xác nhận >95%.
+
 ## Đóng góp phương pháp và mục tiêu >95%
 
 [8 — Giải thích cải tiến](docs/DONG_GOP_TINH_CHINH_8.md) · [9 — Notebook đối chứng](notebooks/TINH_CHINH_DONG_GOP_9.ipynb). Thêm focal loss có trọng số lớp, đối chứng 2×2 với tăng tương phản trên cùng EfficientNet-B0. Chưa có kết quả mới.

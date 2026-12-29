@@ -1,0 +1,50 @@
+name: ML10 quick continuation from 94.40 checkpoint
+on:
+  push:
+    branches: [ml10-rebuild]
+    paths: [.github/workflows/ml10-resume.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  resume:
+    if: github.ref == 'refs/heads/ml10-rebuild'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ml10-A-seed1
+          run-id: 52553372311
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: previous
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchvision==0.21.0
+          python -m pip install numpy==2.2.6 pandas==2.2.3 scikit-learn==1.6.1 Pillow==11.2.1
+          python -m unittest discover -s tests -p 'test_focal_loss.py' -v
+          python data/download.py --dataset realwaste
+      - name: Resume actual trained weights
+        shell: bash
+        run: |
+          set -euo pipefail
+          ck=$(find previous -name efficientnet_b0_seed1.pt -type f)
+          test -f "$ck"
+          python -u src/week3/resume_classifier.py --checkpoint "$ck" --out resume_results --device cpu --epochs 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ml10-resume-from-9440
+          path: resume_results/
+          if-no-files-found: warn
+          retention-days: 14
