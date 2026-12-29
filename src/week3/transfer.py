@@ -15,6 +15,7 @@ import time
 from pathlib import Path
 
 import numpy as np
+from PIL import ImageOps
 import pandas as pd
 import torch
 from sklearn.metrics import f1_score
@@ -23,6 +24,7 @@ from torch.utils.data import DataLoader
 from torchvision import models, transforms
 
 from common import ImageDataset, add_data_args, load_manifest, macro_f1, set_seed
+from losses import WeightedFocalLoss
 
 MEAN, STD = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]
 
@@ -43,8 +45,14 @@ def count(model, trainable_only=False):
     return sum(p.numel() for p in model.parameters() if (p.requires_grad or not trainable_only))
 
 
+def contrast_one(img):
+    return ImageOps.autocontrast(img, cutoff=1)
+
+
 def make_loaders(df, args):
+    prep = [transforms.Lambda(contrast_one)] if getattr(args, 'contrast', False) else []
     train_tfm = transforms.Compose([  # augmentation CHỈ cho train
+        *prep,
         transforms.RandomResizedCrop(args.img_size, scale=(0.7, 1.0)),
         transforms.RandomHorizontalFlip(),
         *([transforms.RandomRotation(args.rotation)] if getattr(args, "rotation", 0) else []),
@@ -52,6 +60,7 @@ def make_loaders(df, args):
         transforms.ToTensor(), transforms.Normalize(MEAN, STD),
     ])
     eval_tfm = transforms.Compose([
+        *prep,
         transforms.Resize((args.img_size, args.img_size)),
         transforms.ToTensor(), transforms.Normalize(MEAN, STD),
     ])
@@ -133,7 +142,11 @@ def run_seed(seed, df, classes, args, device):
     else:
         cnt = np.bincount(df[df.split == "train"].y, minlength=len(classes))
         weight = torch.tensor(cnt.sum() / (len(classes) * np.maximum(cnt, 1)), dtype=torch.float32, device=device)
-    crit = nn.CrossEntropyLoss(weight=weight, label_smoothing=args.label_smoothing)
+    gamma = getattr(args, 'focal_gamma', 0.0)
+    if gamma and args.label_smoothing:
+        raise ValueError('Đối chứng focal không kết hợp label smoothing')
+    crit = (WeightedFocalLoss(weight, gamma) if gamma else
+            nn.CrossEntropyLoss(weight=weight, label_smoothing=args.label_smoothing))
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
     history, t_start = [], time.perf_counter()
 
@@ -217,6 +230,8 @@ def build_parser():
     ap.add_argument("--lr-backbone", type=float, default=1e-4, help="lr của backbone ở giai đoạn 2")
     ap.add_argument("--lr-head-ft", type=float, default=3e-4, help="lr của head ở giai đoạn 2")
     ap.add_argument("--unfreeze-last-blocks", type=int, default=0, help="0 = mở toàn bộ backbone, N = chỉ N khối cuối")
+    ap.add_argument("--focal-gamma", type=float, default=0.0, help="0: cross entropy; 2: ưu tiên mẫu khó")
+    ap.add_argument("--contrast", action="store_true", help="Autocontrast 1% trên train và val")
     ap.add_argument("--weight-decay", type=float, default=1e-4)
     ap.add_argument("--label-smoothing", type=float, default=0.0)
     ap.add_argument("--no-class-weight", action="store_true")
@@ -228,6 +243,8 @@ def build_parser():
 
 def main():
     args = build_parser().parse_args()
+    if not np.isfinite(args.focal_gamma) or args.focal_gamma < 0:
+        raise ValueError("focal-gamma phải hữu hạn và không âm")
     device = torch.device(args.device)
     df, classes = load_manifest(args)
     for s in args.seeds:

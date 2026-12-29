@@ -28,5 +28,7 @@ B−A và D−C đo ảnh hưởng tiền xử lý trong từng mạng; C−A v�
 ## 5. Đóng góp của nhóm là gì?
 Đóng góp kiểm chứng được từ bài cũ: kiểm tra dữ liệu/ảnh trùng, so sánh đặc trưng thủ công với đặc trưng học sâu, đánh giá chuyển miền, thử bổ sung ảnh đích có nhãn. Phần mở rộng mới: xây dựng quy trình đa nhãn, thử học ít nhãn/bán giám sát và tách hai yếu tố bằng đối chứng. Chỉ nói kết quả và đóng góp thực nghiệm mới sau khi chạy ra bảng; không tự nhận phát minh mạng, không gán đóng góp cá nhân khi chưa xác nhận.
 
+**Cải tiến phương pháp cụ thể:** [file số 8](DONG_GOP_TINH_CHINH_8.md) — thay hàm lỗi để ưu tiên mẫu khó, có đối chứng với hàm lỗi gốc. Mục tiêu Macro-F1 >95%, chưa đo đạt.
+
 ## 6. Chạy code và đọc bảng
 [Mở Colab](https://colab.research.google.com/github/iam-trongkhanh/ml10-waste-classification/blob/ml10-rebuild/notebooks/THUC_NGHIEM_BO_SUNG_7.ipynb). Script [src/week4_extensions.py](../src/week4_extensions.py) tạo few_shot.csv, semi_supervised.csv, multilabel.csv, ablation.csv, synthetic_pairs.csv và protocol.json. Không đụng 715 ảnh test cuối. 3 seed chỉ áp dụng few-shot/bán giám sát. Đa nhãn ảnh ghép và 2×2 là một lần chạy. Chưa có ảnh thật đa nhãn đã gắn nhãn; chưa chạy huấn luyện mới tại môi trường hiện tại. Không điền F1 giả. Tùy chọn --real-labels dành cho đánh giá ngoài riêng, cần ảnh chưa từng dùng, kiểm tra gần trùng thủ công và đủ nhãn.
