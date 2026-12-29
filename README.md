@@ -24,6 +24,10 @@ Nhánh học giữ nguyên dữ liệu, mã và kết quả đã có. Không ch�
 
 [8 — Giải thích cải tiến](docs/DONG_GOP_TINH_CHINH_8.md) · [9 — Notebook đối chứng](notebooks/TINH_CHINH_DONG_GOP_9.ipynb). Thêm focal loss có trọng số lớp, đối chứng 2×2 với tăng tương phản trên cùng EfficientNet-B0. Chưa có kết quả mới.
 
+## Tinh chỉnh đa nhãn
+
+[10 — Đa nhãn: bản chất và cách làm](docs/DA_NHAN_TINH_CHINH_10.md) · [11 — Notebook huấn luyện](notebooks/DA_NHAN_TINH_CHINH_11.ipynb). BCE và binary focal, đối chứng cùng EfficientNet-B0. Chưa có kết quả GPU mới; ảnh ghép không thay thế ảnh đa nhãn thật. Phát hiện vật thể là phần riêng.
+
 ## Đọc kết quả nhanh
 
 RealWaste 4.752 ảnh (9 loại), TrashNet 2.527 ảnh (6 loại, 5 chung). Tập chính RealWaste 3.324 học, 713 chọn mô hình, 715 kiểm tra cuối chưa chấm. F1 trung bình theo lớp của EfficientNet-B0 là 90,36% và MobileNetV3-Large là 89,37% trên tập chọn mô hình. Đổi nguồn từ TrashNet sang RealWaste giảm 92,02% xuống 54,55% ở phép thử 5 loại. Thêm 215 ảnh học có nhãn RealWaste nâng lên 76,65%.

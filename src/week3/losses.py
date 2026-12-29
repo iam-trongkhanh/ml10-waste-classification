@@ -20,3 +20,20 @@ class WeightedFocalLoss(nn.Module):
         weights = torch.ones_like(log_pt) if self.weight is None else self.weight[target]
         loss = -weights * (1 - pt).pow(self.gamma) * log_pt
         return loss.sum() / weights.sum().clamp_min(1e-12)
+
+
+class BinaryFocalLoss(nn.Module):
+    """BCE độc lập từng nhãn, giảm ảnh hưởng tương đối của dự đoán dễ."""
+    def __init__(self, pos_weight=None, gamma=2.0):
+        super().__init__()
+        if not math.isfinite(gamma) or gamma < 0:
+            raise ValueError("gamma phải hữu hạn và không âm")
+        self.gamma = gamma
+        self.register_buffer("pos_weight", pos_weight)
+
+    def forward(self, logits, target):
+        x, y = logits.float(), target.float()
+        bce = F.binary_cross_entropy_with_logits(x, y, pos_weight=self.pos_weight, reduction="none")
+        # Xác suất đúng với cả nhãn có mặt và nhãn vắng mặt.
+        pt = torch.sigmoid(x * (2*y - 1))
+        return (bce * (1-pt).pow(self.gamma)).mean()

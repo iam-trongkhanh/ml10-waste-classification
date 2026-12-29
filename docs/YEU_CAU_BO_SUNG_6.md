@@ -7,6 +7,8 @@ RealWaste/TrashNet chỉ có một nhãn gốc trên mỗi ảnh. Thí nghiệm 
 
 Chấm: F1 trung bình 9 lớp (Macro-F1), F1 gộp (Micro-F1), tỷ lệ đúng toàn bộ tập nhãn (exact match), tỷ lệ nhãn sai (Hamming loss). Ví dụ thật có {nhựa, kim loại}, máy chỉ trả nhựa: đúng 1, bỏ sót 1, F1 của ví dụ = 2/3, exact match = 0. Không so trực tiếp F1 đa nhãn với F1 đơn nhãn cũ vì bài toán khác.
 
+Đọc tiếp [10 — Tinh chỉnh mạng đa nhãn](DA_NHAN_TINH_CHINH_10.md) để so BCE với binary focal trên cùng EfficientNet-B0.
+
 ## 2. Học ít mẫu (few-shot learning)
 Cô viết “Few short learning”; hiểu là few-shot. Giữ MobileNetV3 đã học ImageNet, đóng băng mạng, chỉ học bộ phân loại bằng 1, 5, 10 hoặc 20 ảnh có nhãn mỗi loại (9, 45, 90, 180 ảnh). Chạy 3 lần lấy mẫu, cùng 713 ảnh validation. Mỗi lần dùng tập nhỏ lồng nhau. Đây là học chuyển giao với ít nhãn, không phải huấn luyện mạng từ đầu hay phương pháp meta-learning.
 
