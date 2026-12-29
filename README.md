@@ -26,6 +26,8 @@ Nhánh học giữ nguyên dữ liệu, mã và kết quả đã có. Không ch�
 
 [8 — Giải thích cải tiến](docs/DONG_GOP_TINH_CHINH_8.md) · [9 — Notebook đối chứng](notebooks/TINH_CHINH_DONG_GOP_9.ipynb). Thêm focal loss có trọng số lớp, đối chứng 2×2 với tăng tương phản trên cùng EfficientNet-B0. Chưa có kết quả mới.
 
+**Kiểm tra ảnh thô ngoài thực tế:** ô cuối notebook 9, sau khi khóa và chấm test; dùng [CSV ảnh tự chụp](docs/ANH_TU_CHUP_MAU.csv), so hai cách tiền xử lý trên cùng ảnh, không chọn lại trọng số. Chưa có kết quả mới.
+
 ## Tinh chỉnh đa nhãn
 
 [10 — Đa nhãn: bản chất và cách làm](docs/DA_NHAN_TINH_CHINH_10.md) · [11 — Notebook huấn luyện](notebooks/DA_NHAN_TINH_CHINH_11.ipynb). BCE và binary focal, đối chứng cùng EfficientNet-B0. Chưa có kết quả GPU mới; ảnh ghép không thay thế ảnh đa nhãn thật. Phát hiện vật thể là phần riêng.

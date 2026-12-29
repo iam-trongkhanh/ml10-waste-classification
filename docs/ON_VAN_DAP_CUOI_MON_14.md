@@ -87,6 +87,19 @@ Ngoài ra notebook 7 có bảng 2×2 riêng: MobileNet/EfficientNet đóng băng
 
 **Cô hỏi: F1 đã trên 95% chưa?** Chưa xác nhận. Hiện cao nhất 90,36% trên 713 ảnh validation. Mục tiêu là Macro-F1 >95% trên bài 9 lớp; cần chạy notebook 9, chọn theo trung bình validation của 3 seed, khóa trọng số rồi đánh giá 715 ảnh test. Không xóa ảnh khó, không lấy điểm accuracy của những ảnh được chấp nhận thay cho Macro-F1 toàn tập. Ví dụ ngưỡng 0,85 cho accuracy 95,35% trên 602/713 ảnh được nhận, bỏ 111 ảnh; đó **không phải** F1 >95%.
 
+**Cô hỏi: Sau khi đạt F1 >95%, quăng dữ liệu thô vào thì kết quả thế nào?**
+
+Chưa biết cho đến khi đo. F1 trên tập test không bảo đảm ảnh mới ngoài đời cũng đạt 95%. Nhóm sẽ giữ nguyên mô hình đã khóa, tự chụp ít nhất 45 ảnh chưa qua chỉnh sửa (cố gắng 5 ảnh mỗi lớp), gắn nhãn thật trước khi chạy, tránh ảnh trùng và gần trùng dữ liệu cũ. Cùng một tập ảnh được chạy hai cách: (1) chỉ đổi RGB, resize 224×224, chuẩn hóa bắt buộc; (2) thêm tăng tương phản 1%. Đánh dấu cách nào là quy trình đã chốt khi huấn luyện. So Macro-F1, Accuracy, F1 từng lớp và ma trận nhầm lẫn. Ảnh đầu vào đều là ảnh thô; ứng dụng tự làm tiền xử lý. Không bỏ resize/normalize vì mạng cần đầu vào đúng định dạng. Nếu kết quả giảm, phân tích ánh sáng, nền, góc chụp, vật biến dạng hoặc nhãn; không tự khẳng định nguyên nhân. Không chọn lại mô hình theo ảnh ngoài. Phép thử này dành cho ảnh một vật chính; đa nhãn và phát hiện vật thể cần nhãn và chỉ số riêng.
+
+| Tập đánh giá | Macro-F1 |
+|---|---:|
+| Validation cũ (EfficientNet-B0) | 90,36% |
+| Test cuối 715 ảnh sau chốt | Chưa đo |
+| Ảnh thô ngoài thực tế — xử lý cơ bản | Chưa đo |
+| Cùng ảnh thô — thêm tăng tương phản | Chưa đo |
+
+[Mẫu ghi nhãn ảnh thật](ANH_TU_CHUP_MAU.csv) · [Code kiểm tra ảnh thô](../src/week3/raw_external_test.py) · [Colab 9](https://colab.research.google.com/github/iam-trongkhanh/ml10-waste-classification/blob/ml10-rebuild/notebooks/TINH_CHINH_DONG_GOP_9.ipynb) (ô cuối). Chưa có ảnh thật và checkpoint mới nên chưa có số liệu để trả lời bằng phần trăm.
+
 ## 7. Trước buổi vấn đáp — mở đúng file
 
 | Việc | Mở ở đâu |
