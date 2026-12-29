@@ -36,6 +36,8 @@ Nhánh học giữ nguyên dữ liệu, mã và kết quả đã có. Không ch�
 
 [Notebook 15 — tiếp tục từ checkpoint 94,40%](notebooks/TINH_CHINH_NHANH_15.ipynb). Kết quả A-seed1 từ [Actions run 52553372311](https://github.com/iam-trongkhanh/ml10-waste-classification/actions/runs/52553372311), validation Macro-F1 94,40% (log làm tròn). Tận dụng artifact đã lưu, đánh giá lại trước khi học thêm tối đa 6 epoch, so dự đoán thường với trung bình ảnh gốc/lật ngang. Đây là thử nghiệm phát triển tiếp, không phải đối chứng 12 lượt ban đầu; chưa chấm test, chưa xác nhận >95%.
 
+**Thử nhanh không huấn luyện lại:** [ensemble_validation.py](src/week3/ensemble_validation.py) so từng checkpoint, trung bình 3 mô hình A, 3 mô hình B và 6 mô hình A+B, có/không lật ngang khi dự đoán. Dùng đúng 713 ảnh validation, chưa mở test; mô hình tổ hợp có chi phí suy luận cao hơn và chưa tích hợp Gom. Chỉ dùng điểm thực nghiệm đã xuất.
+
 ## Đóng góp phương pháp và mục tiêu >95%
 
 [8 — Giải thích cải tiến](docs/DONG_GOP_TINH_CHINH_8.md) · [9 — Notebook đối chứng](notebooks/TINH_CHINH_DONG_GOP_9.ipynb). Thêm focal loss có trọng số lớp, đối chứng 2×2 với tăng tương phản trên cùng EfficientNet-B0. Chưa có kết quả mới.
