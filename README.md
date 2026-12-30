@@ -1,5 +1,7 @@
 # ML10 — Phân loại rác trong điều kiện thực tế
 
+**[Báo cáo Week 4 — Hoàn thiện mô hình và Gom](reports/docs/REPORT_WEEK4.md)** · Đối chứng 12 lượt, đóng góp, kết quả validation/test và giới hạn.
+
 ## Gom · Phân loại một vật
 
 Chạy `python -m http.server 8000 --bind 127.0.0.1` từ thư mục gốc, mở [Gom](http://127.0.0.1:8000/app/) và chọn **Một vật**. Ứng dụng chạy trực tiếp trên trình duyệt, không cần cài PyTorch. [Cách dùng, kiểm tra và xuất mô hình](app/README.md).
@@ -55,7 +57,7 @@ Nhánh học giữ nguyên dữ liệu, mã và kết quả đã có. Không ch�
 
 ## Đóng góp phương pháp và mục tiêu >95%
 
-[8 — Giải thích cải tiến](docs/DONG_GOP_TINH_CHINH_8.md) · [9 — Notebook đối chứng](notebooks/TINH_CHINH_DONG_GOP_9.ipynb). Thêm focal loss có trọng số lớp, đối chứng 2×2 với tăng tương phản trên cùng EfficientNet-B0. Chưa có kết quả mới.
+[8 — Giải thích cải tiến](docs/DONG_GOP_TINH_CHINH_8.md) · [9 — Notebook đối chứng](notebooks/TINH_CHINH_DONG_GOP_9.ipynb). Thêm focal loss có trọng số lớp, đối chứng 2×2 với tăng tương phản trên cùng EfficientNet-B0. Đã hoàn thành 12 lượt; cấu hình A (cross-entropy, không tăng tương phản) đạt trung bình khoảng 93,90% Macro-F1, cao nhất trong bốn cấu hình. Xem [báo cáo Week 4](reports/docs/REPORT_WEEK4.md).
 
 **Kiểm tra ảnh thô ngoài thực tế:** ô cuối notebook 9, sau khi khóa và chấm test; dùng [CSV ảnh tự chụp](docs/ANH_TU_CHUP_MAU.csv), so hai cách tiền xử lý trên cùng ảnh, không chọn lại trọng số. Chưa có kết quả mới.
 
